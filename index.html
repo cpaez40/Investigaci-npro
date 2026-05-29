@@ -767,6 +767,21 @@
             box-shadow: 0 0 0 3px rgba(127, 181, 54, 0.12);
         }
 
+        .observaciones-print {
+            display: none;
+            width: 100%;
+            font-family: 'Lexend', sans-serif;
+            font-size: 0.93rem;
+            color: var(--text-dark);
+            line-height: 1.6;
+            white-space: pre-wrap;
+            word-break: break-word;
+            padding: 16px;
+            border: 1.5px solid #e0e0e0;
+            border-radius: 12px;
+            box-sizing: border-box;
+        }
+
         /* Signature Area */
         .signature-area {
             margin-top: 40px;
@@ -941,6 +956,14 @@
             .result-box,
             .signature-area {
                 page-break-inside: avoid;
+            }
+
+            .eval-textarea {
+                display: none !important;
+            }
+
+            .observaciones-print {
+                display: block !important;
             }
         }
 
@@ -1855,6 +1878,7 @@
             <textarea class="eval-textarea" id="ev-observaciones"
                 placeholder="Escriba sus observaciones aquí. Este campo se auto-expande según el contenido..."
                 oninput="autoExpand(this)"></textarea>
+            <div id="observaciones-print" class="observaciones-print"></div>
 
             <hr class="eval-divider">
 
@@ -2142,6 +2166,9 @@
                 document.getElementById('decision-print-val').textContent = dec.value;
                 decPrint.style.display = 'block';
             }
+            // Sync observations to print-safe div
+            const obsText = document.getElementById('ev-observaciones').value;
+            document.getElementById('observaciones-print').textContent = obsText;
             window.print();
             // Restore after print dialog
             setTimeout(() => {
